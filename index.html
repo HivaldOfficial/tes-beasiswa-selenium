@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendaftaran Beasiswa Siswa Terbaik</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+
+    <style>
+      /* CSS Desain Baru */
+      :root {
+        --primary-color: #3b82f6; /* Biru modern */
+        --primary-hover: #2563eb;
+        --secondary-color: #10b981; /* Hijau (sukses) */
+        --danger-color: #ef4444; /* Merah (error) */
+        --bg-light: #f7f9fc;
+        --text-dark: #333;
+        --text-light: #555;
+        --border-color: #e0e0e0;
+        --white: #ffffff;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      body {
+        font-family: "Lato", Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      header {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      header h1 {
+        color: var(--primary-color);
+        font-size: 2.5rem;
+        margin: 0;
+      }
+
+      .container {
+        display: flex;
+        flex-wrap: wrap; /* Agar responsif di layar kecil */
+        gap: 30px;
+        justify-content: center;
+        width: 100%;
+        max-width: 1100px;
+      }
+
+      #form-container,
+      #data-container {
+        background-color: var(--white);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        flex: 1; /* Membuat kolom fleksibel */
+        min-width: 400px;
+        max-width: 500px;
+        box-sizing: border-box;
+      }
+
+      h2 {
+        text-align: center;
+        color: #333;
+        margin-top: 0;
+        margin-bottom: 25px;
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 10px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+        color: var(--text-light);
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 12px;
+        box-sizing: border-box;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+
+      /* Efek 'focus' yang lebih modern */
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+      }
+
+      button#btnDaftar {
+        /* ID tetap sama */
+        width: 100%;
+        padding: 14px;
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 700;
+        transition: background-color 0.3s, transform 0.2s;
+      }
+
+      button#btnDaftar:hover {
+        background-color: var(--primary-hover);
+        transform: translateY(-2px);
+      }
+
+      /* Desain Error Message yang Jelas */
+      #error-message {
+        color: #721c24; /* Teks merah tua */
+        background-color: #f8d7da; /* Latar pink muda */
+        border: 1px solid #f5c6cb; /* Border pink */
+        padding: 12px;
+        border-radius: 8px;
+        text-align: center;
+        margin-bottom: 20px;
+        display: none; /* Tetap tersembunyi */
+        font-weight: 700;
+      }
+
+      /* Desain Tabel Modern */
+      table#tabelPendaftar {
+        /* ID tetap sama */
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        padding: 14px;
+        text-align: left;
+        border-bottom: 1px solid #f0f0f0; /* Garis horizontal halus */
+      }
+
+      th {
+        background-color: #f9f9f9;
+        color: var(--text-light);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+      }
+
+      /* Efek hover pada baris tabel */
+      tbody tr:hover {
+        background-color: #f7f9fc;
+      }
+
+      /* Styling Status yang Lolos */
+      .status-istimewa {
+        color: var(--secondary-color);
+        font-weight: 700;
+        background-color: #f0fdf4;
+        padding: 5px 10px;
+        border-radius: 6px;
+      }
+
+      .status-reguler {
+        color: var(--primary-color);
+        font-weight: 700;
+        background-color: #eff6ff;
+        padding: 5px 10px;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sistem Pendaftaran Beasiswa</h1>
+    </header>
+
+    <main class="container">
+      <div id="form-container">
+        <h2>Formulir Pendaftaran</h2>
+
+        <div id="error-message"></div>
+
+        <form id="formBeasiswa">
+          <div class="form-group">
+            <label for="nama">Nama Lengkap Siswa:</label>
+            <input type="text" id="nama" name="nama" required placeholder="Contoh: Tatang Sutarma" />
+          </div>
+          <div class="form-group">
+            <label for="nisn">NISN (10 Digit):</label>
+            <input type="text" id="nisn" name="nisn" required placeholder="Contoh: 1234567890" maxlength="10" />
+          </div>
+          <div class="form-group">
+            <label for="nilai">Nilai Rata-rata Rapor (0-100):</label>
+            <input type="number" id="nilai" name="nilai" step="0.01" min="0" max="100" required placeholder="Contoh: 88.5" />
+          </div>
+          <div class="form-group">
+            <label for="jenisBeasiswa">Jenis Beasiswa:</label>
+            <select id="jenisBeasiswa" name="jenisBeasiswa">
+              <option value="akademik">Beasiswa Akademik Unggulan</option>
+              <option value="non-akademik">Beasiswa Non-Akademik (Olahraga/Seni)</option>
+              <option value="prasejahtera">Beasiswa Prasejahtera</option>
+            </select>
+          </div>
+
+          <button type="submit" id="btnDaftar">Daftarkan Siswa</button>
+        </form>
+      </div>
+
+      <div id="data-container">
+        <h2>Siswa Terdaftar</h2>
+        <table id="tabelPendaftar">
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>NISN</th>
+              <th>Nilai</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="bodyTabel"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <script>
+      // === SCRIPT TETAP SAMA ===
+      // Tidak ada perubahan fungsionalitas, hanya penambahan 'class' untuk styling
+
+      document.getElementById("formBeasiswa").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const nama = document.getElementById("nama").value;
+        const nisn = document.getElementById("nisn").value;
+        const nilai = parseFloat(document.getElementById("nilai").value);
+        const errorDiv = document.getElementById("error-message");
+
+        const hasilValidasi = validasiBeasiswa(nilai, nisn);
+
+        if (hasilValidasi.lolos) {
+          tambahKeTabel(nama, nisn, nilai, hasilValidasi.status);
+          errorDiv.style.display = "none";
+          document.getElementById("formBeasiswa").reset();
+        } else {
+          tampilkanError(hasilValidasi.status);
+        }
+      });
+
+      function validasiBeasiswa(nilai, nisn) {
+        // Validasi NISN yang sedikit lebih baik
+        if (!nisn || !/^\d{10}$/.test(nisn)) {
+          return { lolos: false, status: "NISN harus terdiri dari 10 digit angka!" };
+        }
+        if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+          return { lolos: false, status: "Nilai harus angka antara 0 dan 100." };
+        }
+        if (nilai >= 90) {
+          return { lolos: true, status: "Lolos (Istimewa)" };
+        } else if (nilai >= 80) {
+          return { lolos: true, status: "Lolos (Reguler)" };
+        } else {
+          return { lolos: false, status: "Tidak Lolos (Nilai di bawah 80)" };
+        }
+      }
+
+      function tampilkanError(pesan) {
+        const errorDiv = document.getElementById("error-message");
+        errorDiv.textContent = pesan;
+        errorDiv.style.display = "block";
+      }
+
+      function tambahKeTabel(nama, nisn, nilai, status) {
+        const tbody = document.getElementById("bodyTabel");
+        const barisBaru = tbody.insertRow();
+
+        // ID baris tetap sama untuk target tes Selenium
+        barisBaru.id = "siswa-" + nisn;
+
+        barisBaru.insertCell(0).textContent = nama;
+        barisBaru.insertCell(1).textContent = nisn;
+        barisBaru.insertCell(2).textContent = nilai.toFixed(2); // Menampilkan 2 desimal
+
+        const selStatus = barisBaru.insertCell(3);
+        selStatus.textContent = status;
+
+        // PENAMBAHAN KECIL: Menambahkan class untuk styling CSS
+        // Ini tidak akan merusak tes Selenium Anda, hanya membuat tampilan lebih baik
+        if (status.includes("Istimewa")) {
+          selStatus.className = "status-istimewa";
+        } else if (status.includes("Reguler")) {
+          selStatus.className = "status-reguler";
+        }
+      }
+    </script>
+  </body>
+</html>
